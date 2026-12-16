@@ -32,11 +32,13 @@ end
 Discourse::Application.routes.append do
   %i[gif webp].each do |fmt|
     get "user_avatar/:hostname/:username/:size/:version.#{fmt}" => "user_avatars#show",
+        :defaults => {
+          format: fmt,
+        },
         :constraints => {
           hostname: /[\w\.-]+/,
           size: /\d+/,
           username: RouteFormat.username,
-          format: fmt,
         }
   end
 end
